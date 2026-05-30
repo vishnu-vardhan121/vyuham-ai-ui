@@ -1,26 +1,277 @@
 @import "tailwindcss";
 
+/* Vyuham-ai — Monochrome Graphite + Lime (app-wide) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --black: #030303;
+  --graphite: #0a0b0d;
+  --graphite-soft: #111315;
+  --panel: rgba(18, 20, 22, 0.78);
+
+  --lime: #b6ff2e;
+  --acid: #d7ff5f;
+  --green-deep: #4d7c0f;
+
+  --silver: #e5e7eb;
+  --muted: #8a8f98;
+  --text-main: #f8fafc;
+
+  --danger: #ff4d4d;
+  --danger-soft: rgba(255, 77, 77, 0.16);
+
+  --border: rgba(255, 255, 255, 0.12);
+  --lime-border: rgba(182, 255, 46, 0.35);
+  --lime-glow: rgba(182, 255, 46, 0.28);
+
+  /* Legacy aliases (interview + existing components) */
+  --vy-bg: var(--graphite);
+  --vy-surface: var(--panel);
+  --vy-ink: var(--text-main);
+  --vy-muted: var(--muted);
+  --vy-primary: var(--lime);
+  --vy-primary-hover: #9fe620;
+  --vy-accent: var(--acid);
+  --vy-accent-soft: rgba(182, 255, 46, 0.1);
+  --vy-border: var(--border);
+  --vy-panel: var(--panel);
+  --vy-glow: var(--lime-glow);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--graphite);
+  --color-foreground: var(--text-main);
+  --color-vy-primary: var(--lime);
+  --color-vy-accent: var(--acid);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--black);
+  color: var(--text-main);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* App shell */
+.vy-page-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse 100% 55% at 50% -10%, rgba(182, 255, 46, 0.07), transparent 52%),
+    linear-gradient(180deg, var(--graphite) 0%, var(--black) 45%, #060607 100%);
+  color: var(--text-main);
+}
+
+.vy-page-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem 3rem;
+}
+
+/* Shared UI */
+.vy-glass {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(20px) saturate(140%);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+    0 24px 48px rgba(0, 0, 0, 0.45);
+}
+
+.vy-glass-lime {
+  border-color: var(--lime-border);
+  box-shadow:
+    0 0 0 1px rgba(182, 255, 46, 0.08) inset,
+    0 0 48px var(--lime-glow),
+    0 24px 56px rgba(0, 0, 0, 0.5);
+}
+
+.vy-card {
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+.vy-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--acid) 0%, var(--lime) 48%, #9fe620 100%);
+  color: var(--black);
+  font-weight: 800;
+  border-radius: 9999px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 0 24px var(--lime-glow);
+}
+
+.vy-btn-primary:hover {
+  box-shadow: 0 0 40px var(--lime-glow);
+  transform: translateY(-1px);
+}
+
+.vy-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.vy-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  color: var(--silver);
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.vy-btn-ghost:hover {
+  border-color: var(--lime-border);
+  color: var(--text-main);
+  background: rgba(182, 255, 46, 0.06);
+}
+
+.vy-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--lime-border);
+  color: var(--lime);
+  border-radius: 0.75rem;
+  font-weight: 700;
+  transition: background 0.2s;
+}
+
+.vy-btn-secondary:hover {
+  background: rgba(182, 255, 46, 0.1);
+}
+
+.vy-input {
+  width: 100%;
+  height: 2.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.35);
+  padding: 0 1rem;
+  font-size: 0.875rem;
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.vy-input::placeholder {
+  color: var(--muted);
+}
+
+.vy-input:focus {
+  border-color: var(--lime-border);
+  box-shadow: 0 0 0 2px rgba(182, 255, 46, 0.15);
+}
+
+.vy-label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.vy-muted {
+  color: var(--muted);
+}
+
+.vy-link {
+  font-weight: 700;
+  color: var(--lime);
+  transition: opacity 0.2s;
+}
+
+.vy-link:hover {
+  opacity: 0.85;
+  text-decoration: underline;
+}
+
+.vy-alert-error {
+  border-radius: 0.75rem;
+  background: var(--danger-soft);
+  border: 1px solid rgba(255, 77, 77, 0.35);
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fecaca;
+}
+
+.vy-app-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--border);
+  background: rgba(3, 3, 3, 0.82);
+  backdrop-filter: blur(16px);
+}
+
+/* Interview voice animations */
+@keyframes voice-bar-idle {
+  0%,
+  100% {
+    height: 0.75rem;
+    opacity: 0.4;
+  }
+  50% {
+    height: 1.75rem;
+    opacity: 0.9;
+  }
+}
+
+@keyframes voice-bar-active {
+  0%,
+  100% {
+    height: 0.5rem;
+    opacity: 0.55;
+  }
+  50% {
+    height: 3.25rem;
+    opacity: 1;
+  }
+}
+
+@keyframes vy-orb-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes vy-ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.voice-bar-idle {
+  animation: voice-bar-idle 1.4s ease-in-out infinite;
+}
+
+.voice-bar-active {
+  animation: voice-bar-active 0.55s ease-in-out infinite;
+}
+
+.vy-orb {
+  animation: vy-orb-pulse 2.8s ease-in-out infinite;
+}
+
+.vy-ring {
+  animation: vy-ring-spin 12s linear infinite;
 }
